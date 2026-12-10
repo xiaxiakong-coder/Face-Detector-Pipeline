@@ -1,5 +1,26 @@
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+
+# Jupyter
 .ipynb_checkpoints/
+
+# 模型文件
 model.pkl
+*.pkl
+*.joblib
+
+# 数据缓存
 scikit_learn_data/
+
+# 虚拟环境
+venv/
+.venv/
+
+# 编辑器
+.vscode/
+.idea/
+
+# 系统
+.DS_Store
+Thumbs.db

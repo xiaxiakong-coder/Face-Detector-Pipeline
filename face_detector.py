@@ -22,7 +22,8 @@ class FaceDetector:
         # 正样本为三维数组
         
         self.positive_patches = positive_patches
-        self.patch_size = self.positive_patches[0].shape
+        if positive_patches is not None:
+            self.patch_size = self.positive_patches[0].shape
         
                                  
     def train(self, negative_img):
@@ -84,10 +85,13 @@ class FaceDetector:
             
         if visualize:
             visualize_test()
-            
-        return str('监测到人脸') if final_boxes.size > 0 else str('未监测到人脸')
-    
         
+        if final_boxes.size > 0:
+            print('检测到人脸') 
+            
+        else:
+            print('未检测到人脸')
+    
 
     def _iou(self, boxA, boxB):
         x1 = max(boxA[0], boxB[0])
